@@ -1,6 +1,6 @@
 # Moirax Studios — Página web
 
-Web estática con estética manga de tinta (blanco y negro con rojo, collage de paneles diagonales, tramas, letras de pincel) pensada para publicarse en **GitHub Pages**. Sin dependencias ni paso de build: HTML, CSS y JavaScript puros.
+Web estática con estética graffiti (collage de paneles diagonales a todo color, tramas, garabatos de spray, tags y chorretones) pensada para publicarse en **GitHub Pages**. Sin dependencias ni paso de build: HTML, CSS y JavaScript puros.
 
 ## Estructura
 
@@ -30,10 +30,10 @@ python -m http.server 8000
 
 ## Personalizar
 
-- **Colores**: cambia `--ink`, `--paper`, `--red` y `--purple` en `css/styles.css`.
+- **Colores**: cambia `--pink`, `--yellow`, `--cyan`, `--lime`, `--orange` y `--purple` en `css/styles.css`.
 - **Textos rotativos del hero**: array `words` en `js/main.js`.
 - **Proyectos y contacto**: secciones `#proyectos` y `#contacto` en `index.html`.
 
 ## Al publicar cambios
 
-En `index.html`, el CSS, el JS y el favicon se enlazan con un número de versión (`styles.css?v=5`). Cuando cambies alguno de esos archivos, **sube el número** (`?v=6`, `?v=7`…) para que los visitantes no mezclen archivos nuevos con otros antiguos guardados en caché.
+En `index.html`, el CSS, el JS y el favicon se enlazan con un número de versión (`styles.css?v=6`). Cuando cambies alguno de esos archivos, **sube el número** (`?v=7`, `?v=8`…) para que los visitantes no mezclen archivos nuevos con otros antiguos guardados en caché.
