@@ -1,4 +1,4 @@
-// MOIRAX STUDIOS — interacciones street pop
+// MOIRAX STUDIOS — interacciones (estilo manga)
 (() => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -18,25 +18,6 @@
       toggle.setAttribute("aria-expanded", "false");
     })
   );
-
-  /* ---------- Reloj de la pegatina ---------- */
-  const clock = document.getElementById("clock");
-  const tick = () => (clock.textContent = new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }));
-  tick();
-  setInterval(tick, 10000);
-
-  /* ---------- Parallax de pegatinas ---------- */
-  const stickers = [...document.querySelectorAll("[data-depth]")];
-  if (!reduceMotion && matchMedia("(pointer: fine)").matches) {
-    addEventListener("pointermove", (e) => {
-      const x = e.clientX / innerWidth - 0.5;
-      const y = e.clientY / innerHeight - 0.5;
-      stickers.forEach((s) => {
-        const d = +s.dataset.depth * 24;
-        s.style.transform = `translate(${x * d}px, ${y * d}px)`;
-      });
-    });
-  }
 
   /* ---------- Texto rotativo ---------- */
   const words = ["software", "videojuegos", "webs con estilo", "herramientas con IA", "cosas que molan"];
@@ -79,7 +60,7 @@
   const intro = [
     "> MOIRAX.SYS v3.0",
     "> cargando estilo......OK",
-    "> cargando color.......OK",
+    "> cargando tinta.......OK",
     "> cargando ruido.......OK",
     "> ¡LISTO PARA CREAR!",
   ];

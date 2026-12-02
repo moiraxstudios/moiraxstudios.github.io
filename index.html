@@ -5,23 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Moirax Studios</title>
   <meta name="description" content="Moirax Studios — estudio creativo de software, juegos y experiencias digitales.">
-  <meta name="theme-color" content="#121014">
-  <link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml">
+  <meta name="theme-color" content="#0d0d0f">
+  <link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Permanent+Marker&family=Rubik:wght@400;500;700;900&family=DotGothic16&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body>
-  <div class="wall" aria-hidden="true">
-    <span class="bg-kata">モイラックス</span>
-    <svg class="splat s1" viewBox="0 0 200 200"><path d="M100 20c12 0 10 30 22 34s30-18 38-8-14 30-6 40 38 4 38 18-34 8-38 20 18 34 6 42-26-20-38-16-6 40-22 40-10-34-22-38-32 22-40 12 14-30 6-40-38-2-38-16 32-10 36-22-22-30-10-38 26 18 38 14 6-42 22-42z"/></svg>
-    <svg class="splat s2" viewBox="0 0 200 200"><path d="M100 20c12 0 10 30 22 34s30-18 38-8-14 30-6 40 38 4 38 18-34 8-38 20 18 34 6 42-26-20-38-16-6 40-22 40-10-34-22-38-32 22-40 12 14-30 6-40-38-2-38-16 32-10 36-22-22-30-10-38 26 18 38 14 6-42 22-42z"/></svg>
-  </div>
-
   <header class="nav">
     <a href="#inicio" class="logo">
-      <img src="assets/favicon.svg?v=3" alt="" width="34" height="34">
+      <img src="assets/favicon.svg?v=4" alt="" width="32" height="32">
       <span>MOIRAX</span>
     </a>
     <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
@@ -31,41 +25,65 @@
       <a href="#servicios">Servicios</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#estudio">Estudio</a>
-      <a href="#contacto" class="btn btn-pop">¡Hablemos!</a>
+      <a href="#contacto" class="btn btn-red">Contacto</a>
     </nav>
   </header>
 
   <main>
-    <!-- HERO -->
+    <!-- HERO: collage de paneles -->
     <section id="inicio" class="hero">
-      <div class="hero-stickers" aria-hidden="true">
-        <span class="sticker st-1" data-depth="0.6">¡NUEVO!</span>
-        <span class="sticker st-2" data-depth="1.1">渋谷系</span>
-        <span class="sticker st-3 round" data-depth="0.8">100%<br>INDIE</span>
-        <span class="sticker st-4" data-depth="1.4"><b id="clock">00:00</b> HORA LOCAL</span>
+      <div class="collage" aria-hidden="true">
+        <div class="shard sh1"><span class="glyph" style="left:14%;top:14%">創</span></div>
+        <div class="shard sh2"></div>
+        <div class="shard sh3"><span class="glyph" style="left:38%;top:16%">街</span></div>
+        <div class="shard sh4"><span class="mini" style="left:72%;top:10%">CODE // 01</span></div>
+        <div class="shard sh5"></div>
+        <div class="shard sh6"></div>
+        <div class="shard sh7"><span class="glyph outline" style="left:82%;top:40%">夢</span></div>
+        <div class="shard sh8"><span class="mini" style="left:8%;top:86%">PLAY // 02</span></div>
+        <div class="shard sh9"><span class="glyph" style="left:86%;top:84%">音</span></div>
+        <div class="shard sh10"></div>
+        <svg class="seams" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <polygon points="0,0 38,0 22,42 0,30"/>
+          <polygon points="38,0 70,0 55,25"/>
+          <polygon points="38,0 55,25 22,42"/>
+          <polygon points="70,0 100,0 100,22 55,25"/>
+          <polygon points="0,30 22,42 0,70"/>
+          <polygon points="22,42 55,25 60,60"/>
+          <polygon points="55,25 100,22 100,58 60,60"/>
+          <polygon points="0,70 22,42 60,60 30,100 0,100"/>
+          <polygon points="60,60 100,58 100,100"/>
+          <polygon points="60,60 100,100 30,100"/>
+        </svg>
       </div>
 
-      <div class="hero-inner">
-        <p class="bubble">Desde la calle, para el mundo ↓</p>
-        <h1 class="title" aria-label="Moirax Studios">
-          <span class="title-main" data-text="MOIRAX">MOIRAX</span>
-          <span class="title-tag">studios</span>
-        </h1>
-        <p class="lead">
-          Somos un estudio indie que crea
-          <span class="hl" id="typed">software</span><span class="caret">|</span>
-          con actitud, color y mucho detalle.
-        </p>
-        <div class="hero-cta">
-          <a href="#proyectos" class="btn btn-pop">Ver proyectos</a>
-          <a href="#contacto" class="btn btn-outline">Contacto →</a>
-        </div>
-        <div class="badges">
-          <div class="badge b-red"><span class="num" data-count="24">0</span><span>proyectos</span></div>
-          <div class="badge b-yellow"><span class="num" data-count="99">0</span><span>% uptime</span></div>
-          <div class="badge b-cyan"><span class="num" data-count="12">0</span><span>tecnologías</span></div>
+      <div class="band">
+        <div class="band-inner">
+          <span class="band-kicker">ESTUDIO INDEPENDIENTE · スタジオ</span>
+          <h1 class="title" aria-label="Moirax Studios">
+            <span class="title-main">MOIRAX</span>
+            <span class="title-brush">Studios</span>
+          </h1>
         </div>
       </div>
+
+      <div class="hero-card">
+        <p class="lead">
+          Creamos <span class="hl" id="typed">software</span><span class="caret">|</span><br>
+          con tinta, ruido y mucho detalle.
+        </p>
+        <div class="hero-cta">
+          <a href="#proyectos" class="btn btn-red">Ver proyectos</a>
+          <a href="#contacto" class="btn btn-paper">Contacto →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CIFRAS -->
+    <section class="stats-strip" aria-label="Cifras">
+      <div class="stat"><span class="num" data-count="24">0</span><span class="label">proyectos</span></div>
+      <div class="stat"><span class="num" data-count="99">0</span><span class="label">% uptime</span></div>
+      <div class="stat"><span class="num" data-count="12">0</span><span class="label">tecnologías</span></div>
     </section>
 
     <!-- CINTA -->
@@ -79,27 +97,24 @@
     <!-- SERVICIOS -->
     <section id="servicios" class="section">
       <header class="section-head reveal">
-        <span class="kicker">01 <i>サービス</i></span>
-        <h2><span class="paint">Lo que hacemos</span></h2>
+        <span class="kicker"><b>01</b> サービス</span>
+        <h2>Lo que <span class="brush">hacemos</span></h2>
       </header>
       <div class="cards">
-        <article class="card reveal" style="--tilt:-2deg">
-          <span class="tape"></span>
-          <div class="pin p-red">⟁</div>
+        <article class="card reveal" data-num="01">
+          <div class="ink-icon">⟁</div>
           <h3>Desarrollo web</h3>
           <p>Sitios y aplicaciones rápidas, accesibles y con un diseño que no pasa desapercibido.</p>
           <span class="tags">HTML · CSS · JS</span>
         </article>
-        <article class="card reveal" style="--tilt:1.5deg">
-          <span class="tape"></span>
-          <div class="pin p-yellow">◈</div>
+        <article class="card reveal" data-num="02">
+          <div class="ink-icon">◈</div>
           <h3>Videojuegos</h3>
           <p>Mecánicas originales, prototipos jugables y mundos interactivos desde cero.</p>
           <span class="tags">Unity · Godot</span>
         </article>
-        <article class="card reveal" style="--tilt:-1deg">
-          <span class="tape"></span>
-          <div class="pin p-cyan">⌬</div>
+        <article class="card reveal" data-num="03">
+          <div class="ink-icon">⌬</div>
           <h3>Herramientas &amp; IA</h3>
           <p>Automatización, integraciones y utilidades que multiplican la productividad.</p>
           <span class="tags">APIs · Agentes</span>
@@ -110,11 +125,11 @@
     <!-- PROYECTOS -->
     <section id="proyectos" class="section">
       <header class="section-head reveal">
-        <span class="kicker">02 <i>プロジェクト</i></span>
-        <h2><span class="paint paint-yellow">Proyectos</span></h2>
+        <span class="kicker"><b>02</b> プロジェクト</span>
+        <h2>Nuestros <span class="brush">proyectos</span></h2>
       </header>
       <div class="posters">
-        <a class="poster reveal" href="#" style="--tilt:-3deg">
+        <a class="poster reveal" href="#">
           <div class="poster-art a1"><span class="poster-jp">星雲</span></div>
           <div class="poster-info">
             <span class="poster-meta">#001 · 2026</span>
@@ -122,7 +137,7 @@
             <p>Plataforma web con visualizaciones en tiempo real.</p>
           </div>
         </a>
-        <a class="poster reveal" href="#" style="--tilt:2deg">
+        <a class="poster reveal" href="#">
           <div class="poster-art a2"><span class="poster-jp">軌道</span></div>
           <div class="poster-info">
             <span class="poster-meta">#002 · 2026 · <b>en curso</b></span>
@@ -130,7 +145,7 @@
             <p>Juego arcade de gravedad y física espacial.</p>
           </div>
         </a>
-        <a class="poster reveal" href="#" style="--tilt:-1.5deg">
+        <a class="poster reveal" href="#">
           <div class="poster-art a3"><span class="poster-jp">核</span></div>
           <div class="poster-info">
             <span class="poster-meta">#003 · 2025</span>
@@ -144,9 +159,9 @@
     <!-- ESTUDIO -->
     <section id="estudio" class="section split">
       <div class="reveal">
-        <span class="kicker">03 <i>スタジオ</i></span>
-        <h2><span class="paint paint-cyan">El estudio</span></h2>
-        <p>Somos un estudio independiente obsesionado con los detalles. Nos inspira la calle: el ruido, el color, la gente. Cada interfaz, cada animación y cada línea de código tiene un propósito.</p>
+        <span class="kicker"><b>03</b> スタジオ</span>
+        <h2>El <span class="brush">estudio</span></h2>
+        <p>Somos un estudio independiente obsesionado con los detalles. Nos inspira la calle: el ruido, el contraste, la gente. Cada interfaz, cada animación y cada línea de código tiene un propósito.</p>
         <ul class="list">
           <li><b>01</b> Diseño centrado en las personas</li>
           <li><b>02</b> Rendimiento como prioridad</li>
@@ -156,7 +171,7 @@
 
       <div class="handheld reveal" aria-label="Consola decorativa">
         <div class="screen screen-top">
-          <div class="screen-bar"><span>MOIRAX.SYS</span><span id="battery">▮▮▮▯</span></div>
+          <div class="screen-bar"><span>MOIRAX.SYS</span><span>▮▮▮▯</span></div>
           <pre id="screen-log"></pre>
         </div>
         <div class="hinge"><i></i><i></i></div>
@@ -173,12 +188,14 @@
     </section>
 
     <!-- CONTACTO -->
-    <section id="contacto" class="section contact reveal">
-      <span class="kicker">04 <i>連絡</i></span>
-      <h2 class="big-bubble">¿Tienes una idea?<br><span>¡Hagámosla!</span></h2>
-      <div class="hero-cta">
-        <a href="mailto:hola@moiraxstudios.com" class="btn btn-pop">Enviar mensaje</a>
-        <a href="https://github.com/moiraxstudios" class="btn btn-outline" target="_blank" rel="noopener">GitHub ↗</a>
+    <section id="contacto" class="contact">
+      <div class="contact-band reveal">
+        <span class="kicker"><b>04</b> 連絡</span>
+        <h2>¿Tienes una idea?<br><span class="brush">¡Hagámosla!</span></h2>
+        <div class="hero-cta">
+          <a href="mailto:hola@moiraxstudios.com" class="btn btn-paper">Enviar mensaje</a>
+          <a href="https://github.com/moiraxstudios" class="btn btn-ink" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
       </div>
     </section>
   </main>
@@ -187,10 +204,10 @@
     <div class="crosswalk" aria-hidden="true"></div>
     <div class="footer-inner">
       <span class="footer-tag">Moirax</span>
-      <span>© <span id="year"></span> Moirax Studios · Hecho con ruido y color</span>
+      <span>© <span id="year"></span> Moirax Studios · Hecho con tinta y ruido</span>
     </div>
   </footer>
 
-  <script src="js/main.js?v=3"></script>
+  <script src="js/main.js?v=4"></script>
 </body>
 </html>
