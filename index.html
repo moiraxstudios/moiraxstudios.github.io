@@ -5,78 +5,107 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Moirax Studios</title>
   <meta name="description" content="Moirax Studios — estudio creativo de software, juegos y experiencias digitales.">
-  <meta name="theme-color" content="#05060f">
+  <meta name="theme-color" content="#07050d">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Rajdhani:wght@400;500;600&family=Share+Tech+Mono&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <canvas id="stars" aria-hidden="true"></canvas>
-  <div class="grid-floor" aria-hidden="true"></div>
-  <div class="scanlines" aria-hidden="true"></div>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="city" aria-hidden="true">
+    <svg class="skyline skyline-back" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path d="M0 320V180h60v-40h40v60h50V120h30v-30h20v30h30v110h40V150h70v-50h20v50h40v60h60V90h20V60h30v30h20v150h50v-90h60v-40h30v40h40V100h20V70h40v30h20v140h70v-60h50v-50h40v50h30V130h20v-30h30v30h20v190h50V160h40v-40h30v40h40v80h60V110h40v210z"/>
+    </svg>
+    <svg class="skyline skyline-front" viewBox="0 0 1440 260" preserveAspectRatio="none">
+      <path d="M0 260V170h80v-60h30v-40h20v40h40v150h60V140h90v-30h20v30h30v120h50V90h40V50h10v40h40v170h70V150h60v-30h40v30h40v110h40V120h30v-40h30v40h30v140h80V130h40v-50h20v50h50v130h60V160h70v-40h40v40h40v100z"/>
+    </svg>
+    <div class="fog"></div>
+  </div>
+  <div class="crt" aria-hidden="true"></div>
 
   <header class="nav">
     <a href="#inicio" class="logo">
-      <img src="assets/favicon.svg" alt="" width="28" height="28">
-      <span>MOIRAX<em>//</em>STUDIOS</span>
+      <img src="assets/favicon.svg" alt="" width="30" height="30">
+      <span class="logo-text">MOIRAX<b>_</b>STUDIOS</span>
     </a>
     <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
-      <span></span><span></span>
+      <span></span><span></span><span></span>
     </button>
     <nav class="nav-links">
-      <a href="#servicios">Servicios</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#estudio">Estudio</a>
-      <a href="#contacto" class="btn btn-ghost">Contacto</a>
+      <a href="#servicios"><i>01</i>Servicios</a>
+      <a href="#proyectos"><i>02</i>Proyectos</a>
+      <a href="#estudio"><i>03</i>Estudio</a>
+      <a href="#contacto" class="btn btn-cut">Conectar</a>
     </nav>
   </header>
 
   <main>
     <!-- HERO -->
     <section id="inicio" class="hero">
-      <p class="tag mono"><span class="dot"></span> SISTEMA EN LÍNEA · v2.0.26</p>
-      <h1 class="glitch" data-text="CONSTRUIMOS EL FUTURO">CONSTRUIMOS EL FUTURO</h1>
-      <p class="lead">
-        Moirax Studios diseña y desarrolla <span class="typed" id="typed">software</span><span class="caret">_</span>
-        <br>con precisión de ingeniería y alma de estudio creativo.
-      </p>
-      <div class="hero-cta">
-        <a href="#proyectos" class="btn btn-primary">Explorar proyectos</a>
-        <a href="#contacto" class="btn btn-ghost">Iniciar transmisión →</a>
+      <div class="hud hud-tl mono"><span>NODO // MX-07</span><span id="clock">00:00:00</span></div>
+      <div class="hud hud-tr mono"><span>LAT 40.4168</span><span>LON -3.7038</span></div>
+      <div class="hud hud-bl mono"><span class="blink">●</span> REC</div>
+      <div class="kanji" aria-hidden="true">未来を構築する</div>
+
+      <div class="hero-inner">
+        <p class="tag mono"><span class="dot"></span> CONEXIÓN ESTABLECIDA · ACCESO NIVEL 7</p>
+        <h1 class="glitch" data-text="MOIRAX">MOIRAX</h1>
+        <p class="sub-title mono"><span class="scramble" data-text="ESTUDIO // DIGITAL // INDEPENDIENTE">ESTUDIO // DIGITAL // INDEPENDIENTE</span></p>
+        <p class="lead">
+          Hackeamos lo ordinario. Diseñamos y desarrollamos
+          <span class="typed" id="typed">software</span><span class="caret">█</span>
+          para un futuro que ya está aquí.
+        </p>
+        <div class="hero-cta">
+          <a href="#proyectos" class="btn btn-primary"><span>Ver misiones</span></a>
+          <a href="#contacto" class="btn btn-cut">Abrir canal ›</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="num" data-count="24">0</span><span class="label mono">Misiones</span></div>
+          <div class="stat"><span class="num" data-count="99">0</span><span class="label mono">% Uptime</span></div>
+          <div class="stat"><span class="num" data-count="12">0</span><span class="label mono">Implantes tech</span></div>
+        </div>
       </div>
-      <div class="stats">
-        <div class="stat"><span class="num" data-count="24">0</span><span class="label mono">Proyectos</span></div>
-        <div class="stat"><span class="num" data-count="99">0</span><span class="label mono">% Uptime</span></div>
-        <div class="stat"><span class="num" data-count="12">0</span><span class="label mono">Tecnologías</span></div>
-      </div>
-      <a href="#servicios" class="scroll-hint mono" aria-label="Bajar">SCROLL ↓</a>
     </section>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track mono">
+        <span>⚠ ZONA DE DESARROLLO ACTIVA</span><span>コード</span><span>DISEÑO</span><span>デザイン</span><span>VIDEOJUEGOS</span><span>ゲーム</span><span>IA</span><span>人工知能</span><span>⚠ ZONA DE DESARROLLO ACTIVA</span><span>コード</span><span>DISEÑO</span><span>デザイン</span><span>VIDEOJUEGOS</span><span>ゲーム</span><span>IA</span><span>人工知能</span>
+      </div>
+    </div>
 
     <!-- SERVICIOS -->
     <section id="servicios" class="section">
       <header class="section-head reveal">
-        <span class="mono kicker">01 / SERVICIOS</span>
-        <h2>Lo que hacemos</h2>
+        <span class="kicker mono">[01] // SERVICIOS <em>サービス</em></span>
+        <h2 class="neon-title">Módulos disponibles</h2>
       </header>
       <div class="cards">
         <article class="card reveal">
+          <span class="card-id mono">MOD_01</span>
           <div class="card-icon">⟁</div>
           <h3>Desarrollo web</h3>
           <p>Sitios y aplicaciones rápidas, accesibles y con un diseño que no pasa desapercibido.</p>
+          <div class="meter"><span style="--v:92%"></span></div>
           <span class="mono chip">HTML · CSS · JS</span>
         </article>
         <article class="card reveal">
+          <span class="card-id mono">MOD_02</span>
           <div class="card-icon">◈</div>
           <h3>Videojuegos</h3>
           <p>Mecánicas originales, prototipos jugables y mundos interactivos desde cero.</p>
+          <div class="meter"><span style="--v:85%"></span></div>
           <span class="mono chip">Unity · Godot</span>
         </article>
         <article class="card reveal">
+          <span class="card-id mono">MOD_03</span>
           <div class="card-icon">⌬</div>
           <h3>Herramientas &amp; IA</h3>
           <p>Automatización, integraciones y utilidades que multiplican la productividad.</p>
+          <div class="meter"><span style="--v:88%"></span></div>
           <span class="mono chip">APIs · Agentes</span>
         </article>
       </div>
@@ -85,30 +114,30 @@
     <!-- PROYECTOS -->
     <section id="proyectos" class="section">
       <header class="section-head reveal">
-        <span class="mono kicker">02 / PROYECTOS</span>
-        <h2>Archivo de misiones</h2>
+        <span class="kicker mono">[02] // PROYECTOS <em>プロジェクト</em></span>
+        <h2 class="neon-title">Archivo de misiones</h2>
       </header>
       <div class="projects">
         <a class="project reveal" href="#">
-          <div class="project-visual v1"></div>
+          <div class="project-visual v1"><span class="stamp mono">CLASIFICADO</span></div>
           <div class="project-info">
-            <span class="mono">P-001 · 2026</span>
+            <span class="mono meta">P-001 · 2026 · <b>COMPLETADO</b></span>
             <h3>Proyecto Nébula</h3>
             <p>Plataforma web con visualizaciones en tiempo real.</p>
           </div>
         </a>
         <a class="project reveal" href="#">
-          <div class="project-visual v2"></div>
+          <div class="project-visual v2"><span class="stamp mono">EN CURSO</span></div>
           <div class="project-info">
-            <span class="mono">P-002 · 2026</span>
+            <span class="mono meta">P-002 · 2026 · <b class="warn">ACTIVO</b></span>
             <h3>Órbita Cero</h3>
             <p>Juego arcade de gravedad y física espacial.</p>
           </div>
         </a>
         <a class="project reveal" href="#">
-          <div class="project-visual v3"></div>
+          <div class="project-visual v3"><span class="stamp mono">ARCHIVADO</span></div>
           <div class="project-info">
-            <span class="mono">P-003 · 2025</span>
+            <span class="mono meta">P-003 · 2025 · <b>COMPLETADO</b></span>
             <h3>Núcleo</h3>
             <p>Suite de herramientas internas para equipos creativos.</p>
           </div>
@@ -119,35 +148,36 @@
     <!-- ESTUDIO -->
     <section id="estudio" class="section split">
       <div class="reveal">
-        <span class="mono kicker">03 / ESTUDIO</span>
-        <h2>Código, diseño y un poco de ciencia ficción</h2>
-        <p>Somos un estudio independiente obsesionado con los detalles. Creemos que la tecnología debe sentirse tan bien como funciona: cada interfaz, cada animación y cada línea de código tiene un propósito.</p>
+        <span class="kicker mono">[03] // ESTUDIO <em>スタジオ</em></span>
+        <h2 class="neon-title">Código, neón y un poco de ciencia ficción</h2>
+        <p>Somos un estudio independiente obsesionado con los detalles. La tecnología debe sentirse tan bien como funciona: cada interfaz, cada animación y cada línea de código tiene un propósito.</p>
         <ul class="list mono">
-          <li>Diseño centrado en las personas</li>
-          <li>Rendimiento como prioridad</li>
-          <li>Código abierto cuando se puede</li>
+          <li><span>01</span>Diseño centrado en las personas</li>
+          <li><span>02</span>Rendimiento como prioridad</li>
+          <li><span>03</span>Código abierto cuando se puede</li>
         </ul>
       </div>
       <div class="terminal reveal" aria-label="Terminal decorativa">
-        <div class="terminal-bar"><i></i><i></i><i></i><span class="mono">moirax@core:~</span></div>
+        <div class="terminal-bar mono"><span>moirax@netrunner:~</span><span class="t-status">● ONLINE</span></div>
         <pre class="mono" id="terminal-text"></pre>
       </div>
     </section>
 
     <!-- CONTACTO -->
     <section id="contacto" class="section contact reveal">
-      <span class="mono kicker">04 / CONTACTO</span>
-      <h2>¿Tienes una idea?<br><span class="gradient">Hagámosla realidad.</span></h2>
+      <span class="kicker mono">[04] // CONTACTO <em>接続</em></span>
+      <h2 class="neon-sign">¿Tienes una idea?<br><span>Conectemos.</span></h2>
       <div class="hero-cta">
-        <a href="mailto:hola@moiraxstudios.com" class="btn btn-primary">Enviar mensaje</a>
-        <a href="https://github.com/moiraxstudios" class="btn btn-ghost" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="mailto:hola@moiraxstudios.com" class="btn btn-primary"><span>Enviar transmisión</span></a>
+        <a href="https://github.com/moiraxstudios" class="btn btn-cut" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </section>
   </main>
 
   <footer class="footer mono">
-    <span>© <span id="year"></span> MOIRAX STUDIOS</span>
-    <span>HECHO EN LA TIERRA · ENVIADO AL FUTURO</span>
+    <span>© <span id="year"></span> MOIRAX_STUDIOS</span>
+    <span class="jp">未来はここにある</span>
+    <span>SISTEMA ESTABLE · SEÑAL 100%</span>
   </footer>
 
   <script src="js/main.js"></script>
