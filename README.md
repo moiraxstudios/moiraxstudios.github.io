@@ -36,4 +36,4 @@ python -m http.server 8000
 
 ## Al publicar cambios
 
-En `index.html`, el CSS, el JS y el favicon se enlazan con un número de versión (`styles.css?v=4`). Cuando cambies alguno de esos archivos, **sube el número** (`?v=5`, `?v=6`…) para que los visitantes no mezclen archivos nuevos con otros antiguos guardados en caché.
+En `index.html`, el CSS, el JS y el favicon se enlazan con un número de versión (`styles.css?v=5`). Cuando cambies alguno de esos archivos, **sube el número** (`?v=6`, `?v=7`…) para que los visitantes no mezclen archivos nuevos con otros antiguos guardados en caché.
