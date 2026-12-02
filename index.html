@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moirax Studios</title>
+  <meta name="description" content="Moirax Studios — estudio creativo de software, juegos y experiencias digitales.">
+  <meta name="theme-color" content="#05060f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="grid-floor" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#inicio" class="logo">
+      <img src="assets/favicon.svg" alt="" width="28" height="28">
+      <span>MOIRAX<em>//</em>STUDIOS</span>
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#estudio">Estudio</a>
+      <a href="#contacto" class="btn btn-ghost">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <p class="tag mono"><span class="dot"></span> SISTEMA EN LÍNEA · v2.0.26</p>
+      <h1 class="glitch" data-text="CONSTRUIMOS EL FUTURO">CONSTRUIMOS EL FUTURO</h1>
+      <p class="lead">
+        Moirax Studios diseña y desarrolla <span class="typed" id="typed">software</span><span class="caret">_</span>
+        <br>con precisión de ingeniería y alma de estudio creativo.
+      </p>
+      <div class="hero-cta">
+        <a href="#proyectos" class="btn btn-primary">Explorar proyectos</a>
+        <a href="#contacto" class="btn btn-ghost">Iniciar transmisión →</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="num" data-count="24">0</span><span class="label mono">Proyectos</span></div>
+        <div class="stat"><span class="num" data-count="99">0</span><span class="label mono">% Uptime</span></div>
+        <div class="stat"><span class="num" data-count="12">0</span><span class="label mono">Tecnologías</span></div>
+      </div>
+      <a href="#servicios" class="scroll-hint mono" aria-label="Bajar">SCROLL ↓</a>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="section">
+      <header class="section-head reveal">
+        <span class="mono kicker">01 / SERVICIOS</span>
+        <h2>Lo que hacemos</h2>
+      </header>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-icon">⟁</div>
+          <h3>Desarrollo web</h3>
+          <p>Sitios y aplicaciones rápidas, accesibles y con un diseño que no pasa desapercibido.</p>
+          <span class="mono chip">HTML · CSS · JS</span>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon">◈</div>
+          <h3>Videojuegos</h3>
+          <p>Mecánicas originales, prototipos jugables y mundos interactivos desde cero.</p>
+          <span class="mono chip">Unity · Godot</span>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon">⌬</div>
+          <h3>Herramientas &amp; IA</h3>
+          <p>Automatización, integraciones y utilidades que multiplican la productividad.</p>
+          <span class="mono chip">APIs · Agentes</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="section">
+      <header class="section-head reveal">
+        <span class="mono kicker">02 / PROYECTOS</span>
+        <h2>Archivo de misiones</h2>
+      </header>
+      <div class="projects">
+        <a class="project reveal" href="#">
+          <div class="project-visual v1"></div>
+          <div class="project-info">
+            <span class="mono">P-001 · 2026</span>
+            <h3>Proyecto Nébula</h3>
+            <p>Plataforma web con visualizaciones en tiempo real.</p>
+          </div>
+        </a>
+        <a class="project reveal" href="#">
+          <div class="project-visual v2"></div>
+          <div class="project-info">
+            <span class="mono">P-002 · 2026</span>
+            <h3>Órbita Cero</h3>
+            <p>Juego arcade de gravedad y física espacial.</p>
+          </div>
+        </a>
+        <a class="project reveal" href="#">
+          <div class="project-visual v3"></div>
+          <div class="project-info">
+            <span class="mono">P-003 · 2025</span>
+            <h3>Núcleo</h3>
+            <p>Suite de herramientas internas para equipos creativos.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ESTUDIO -->
+    <section id="estudio" class="section split">
+      <div class="reveal">
+        <span class="mono kicker">03 / ESTUDIO</span>
+        <h2>Código, diseño y un poco de ciencia ficción</h2>
+        <p>Somos un estudio independiente obsesionado con los detalles. Creemos que la tecnología debe sentirse tan bien como funciona: cada interfaz, cada animación y cada línea de código tiene un propósito.</p>
+        <ul class="list mono">
+          <li>Diseño centrado en las personas</li>
+          <li>Rendimiento como prioridad</li>
+          <li>Código abierto cuando se puede</li>
+        </ul>
+      </div>
+      <div class="terminal reveal" aria-label="Terminal decorativa">
+        <div class="terminal-bar"><i></i><i></i><i></i><span class="mono">moirax@core:~</span></div>
+        <pre class="mono" id="terminal-text"></pre>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section contact reveal">
+      <span class="mono kicker">04 / CONTACTO</span>
+      <h2>¿Tienes una idea?<br><span class="gradient">Hagámosla realidad.</span></h2>
+      <div class="hero-cta">
+        <a href="mailto:hola@moiraxstudios.com" class="btn btn-primary">Enviar mensaje</a>
+        <a href="https://github.com/moiraxstudios" class="btn btn-ghost" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>© <span id="year"></span> MOIRAX STUDIOS</span>
+    <span>HECHO EN LA TIERRA · ENVIADO AL FUTURO</span>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
