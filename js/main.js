@@ -1,49 +1,6 @@
-// MOIRAX STUDIOS — interacciones cyberpunk
+// MOIRAX STUDIOS — interacciones street pop
 (() => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ---------- Lluvia digital ---------- */
-  const canvas = document.getElementById("rain");
-  const ctx = canvas.getContext("2d");
-  const glyphs = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789MOIRAX<>/{}#$";
-  const size = 16;
-  let cols = [], w, h, dpr;
-
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = canvas.width = innerWidth * dpr;
-    h = canvas.height = innerHeight * dpr;
-    const n = Math.ceil(innerWidth / size);
-    cols = Array.from({ length: n }, () => ({
-      y: Math.random() * -innerHeight,
-      speed: 0.6 + Math.random() * 1.6,
-      pink: Math.random() < 0.25,
-    }));
-  }
-
-  let last = 0;
-  function draw(t) {
-    if (t - last > 45) {
-      last = t;
-      ctx.fillStyle = "rgba(7, 5, 13, 0.18)";
-      ctx.fillRect(0, 0, w, h);
-      ctx.font = `${size * dpr}px "Share Tech Mono", monospace`;
-      cols.forEach((c, i) => {
-        const ch = glyphs[(Math.random() * glyphs.length) | 0];
-        const x = i * size * dpr;
-        const y = c.y * dpr;
-        ctx.fillStyle = c.pink ? "rgba(255, 31, 143, 0.85)" : "rgba(0, 246, 255, 0.7)";
-        ctx.fillText(ch, x, y);
-        c.y += size * c.speed;
-        if (c.y > innerHeight && Math.random() > 0.97) c.y = Math.random() * -200;
-      });
-    }
-    if (!reduceMotion) requestAnimationFrame(draw);
-  }
-
-  resize();
-  requestAnimationFrame(draw);
-  addEventListener("resize", resize);
 
   /* ---------- Navegación ---------- */
   const nav = document.querySelector(".nav");
@@ -62,33 +19,27 @@
     })
   );
 
-  /* ---------- Reloj HUD ---------- */
+  /* ---------- Reloj de la pegatina ---------- */
   const clock = document.getElementById("clock");
-  const tick = () => (clock.textContent = new Date().toLocaleTimeString("es-ES", { hour12: false }));
+  const tick = () => (clock.textContent = new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }));
   tick();
-  setInterval(tick, 1000);
+  setInterval(tick, 10000);
 
-  /* ---------- Texto que se descifra ---------- */
-  const chars = "!<>-_\\/[]{}—=+*^?#ｱｲｳｴｵ01";
-  function scramble(el) {
-    const final = el.dataset.text;
-    let frame = 0;
-    const total = 28;
-    (function step() {
-      el.textContent = final
-        .split("")
-        .map((c, i) => (c === " " || i < (frame / total) * final.length ? c : chars[(Math.random() * chars.length) | 0]))
-        .join("");
-      if (frame++ < total) setTimeout(step, 40);
-      else el.textContent = final;
-    })();
-  }
-  if (!reduceMotion) {
-    document.querySelectorAll(".scramble").forEach((el) => setTimeout(() => scramble(el), 400));
+  /* ---------- Parallax de pegatinas ---------- */
+  const stickers = [...document.querySelectorAll("[data-depth]")];
+  if (!reduceMotion && matchMedia("(pointer: fine)").matches) {
+    addEventListener("pointermove", (e) => {
+      const x = e.clientX / innerWidth - 0.5;
+      const y = e.clientY / innerHeight - 0.5;
+      stickers.forEach((s) => {
+        const d = +s.dataset.depth * 24;
+        s.style.transform = `translate(${x * d}px, ${y * d}px)`;
+      });
+    });
   }
 
   /* ---------- Texto rotativo ---------- */
-  const words = ["software", "videojuegos", "experiencias web", "herramientas con IA", "interfaces del mañana"];
+  const words = ["software", "videojuegos", "webs con estilo", "herramientas con IA", "cosas que molan"];
   const typed = document.getElementById("typed");
   let wi = 0, ci = words[0].length, deleting = true;
 
@@ -101,7 +52,7 @@
       ci++;
       if (ci > words[wi].length) { deleting = true; return setTimeout(type, 1800); }
     }
-    setTimeout(type, deleting ? 40 : 80);
+    setTimeout(type, deleting ? 40 : 85);
   }
   if (!reduceMotion) setTimeout(type, 2200);
 
@@ -123,31 +74,48 @@
     })(start);
   });
 
-  /* ---------- Terminal ---------- */
-  const term = document.getElementById("terminal-text");
-  const lines = [
-    ["$ ", "jack_in --user=moirax --nivel=7"],
-    ["", '<span class="ok">[OK]</span> enlace neural establecido'],
-    ["", '<span class="ok">[OK]</span> cargando módulos creativos'],
-    ["", '<span class="ok">[OK]</span> esquivando ICE corporativo'],
-    ["$ ", "deploy --target=neo_madrid.net"],
-    ["", '<span class="hl">>>></span> subiendo a github pages…'],
-    ["", '<span class="ok">[OK]</span> listo. bienvenido/a al futuro.'],
-    ["$ ", "█"],
+  /* ---------- Consola de doble pantalla ---------- */
+  const log = document.getElementById("screen-log");
+  const intro = [
+    "> MOIRAX.SYS v3.0",
+    "> cargando estilo......OK",
+    "> cargando color.......OK",
+    "> cargando ruido.......OK",
+    "> ¡LISTO PARA CREAR!",
   ];
-  let started = false;
-  new IntersectionObserver(([e], obs) => {
-    if (!e.isIntersecting || started) return;
-    started = true;
-    obs.disconnect();
+  let lines = [];
+  function render() { log.textContent = lines.slice(-8).join("\n") + "\n> █"; }
+  function typeLine(text, done) {
+    if (reduceMotion) { lines.push(text); render(); return done && done(); }
     let i = 0;
-    (function next() {
-      if (i >= lines.length) return;
-      const [prompt, text] = lines[i++];
-      term.innerHTML += `${prompt ? `<span class="hl">${prompt}</span>` : "  "}${text}\n`;
-      setTimeout(next, reduceMotion ? 0 : 380);
+    lines.push("");
+    (function step() {
+      lines[lines.length - 1] = text.slice(0, ++i);
+      render();
+      if (i < text.length) setTimeout(step, 22);
+      else if (done) setTimeout(done, 180);
     })();
-  }).observe(term);
+  }
+  let booted = false;
+  let busy = true; // bloquea los botones hasta que termine el arranque
+  new IntersectionObserver(([e], obs) => {
+    if (!e.isIntersecting || booted) return;
+    booted = true;
+    obs.disconnect();
+    let n = 0;
+    (function next() {
+      if (n < intro.length) typeLine(intro[n++], next);
+      else busy = false;
+    })();
+  }).observe(log);
+
+  document.querySelectorAll(".touch-grid button").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      if (busy) return;
+      busy = true;
+      typeLine("> " + btn.dataset.msg, () => (busy = false));
+    })
+  );
 
   document.getElementById("year").textContent = new Date().getFullYear();
 })();

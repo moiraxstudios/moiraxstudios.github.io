@@ -1,13 +1,13 @@
 # Moirax Studios — Página web
 
-Web estática con estética cyberpunk (neón, lluvia digital, skyline de ciudad, HUD, efecto glitch) pensada para publicarse en **GitHub Pages**. Sin dependencias ni paso de build: HTML, CSS y JavaScript puros.
+Web estática con estética street pop de arte urbano japonés (pegatinas, graffiti, tramas de puntos, consola de doble pantalla) pensada para publicarse en **GitHub Pages**. Sin dependencias ni paso de build: HTML, CSS y JavaScript puros.
 
 ## Estructura
 
 ```
 ├── index.html        # Página principal
 ├── css/styles.css    # Estilos (variables de color en :root)
-├── js/main.js        # Lluvia digital, reloj HUD, texto descifrado, terminal
+├── js/main.js        # Pegatinas con parallax, texto rotativo, consola interactiva
 ├── assets/favicon.svg
 └── .nojekyll         # Sirve los archivos tal cual en Pages
 ```
@@ -30,10 +30,10 @@ python -m http.server 8000
 
 ## Personalizar
 
-- **Colores**: cambia `--pink`, `--cyan`, `--yellow` y `--green` en `css/styles.css`.
+- **Colores**: cambia `--red`, `--yellow`, `--cyan` y `--lime` en `css/styles.css`.
 - **Textos rotativos del hero**: array `words` en `js/main.js`.
 - **Proyectos y contacto**: secciones `#proyectos` y `#contacto` en `index.html`.
 
 ## Al publicar cambios
 
-En `index.html`, el CSS, el JS y el favicon se enlazan con un número de versión (`styles.css?v=2`). Cuando cambies alguno de esos archivos, **sube el número** (`?v=3`, `?v=4`…) para que los visitantes no mezclen archivos nuevos con otros antiguos guardados en caché.
+En `index.html`, el CSS, el JS y el favicon se enlazan con un número de versión (`styles.css?v=3`). Cuando cambies alguno de esos archivos, **sube el número** (`?v=3`, `?v=4`…) para que los visitantes no mezclen archivos nuevos con otros antiguos guardados en caché.
