@@ -33,3 +33,7 @@ python -m http.server 8000
 - **Colores**: cambia `--pink`, `--cyan`, `--yellow` y `--green` en `css/styles.css`.
 - **Textos rotativos del hero**: array `words` en `js/main.js`.
 - **Proyectos y contacto**: secciones `#proyectos` y `#contacto` en `index.html`.
+
+## Al publicar cambios
+
+En `index.html`, el CSS, el JS y el favicon se enlazan con un número de versión (`styles.css?v=2`). Cuando cambies alguno de esos archivos, **sube el número** (`?v=3`, `?v=4`…) para que los visitantes no mezclen archivos nuevos con otros antiguos guardados en caché.
