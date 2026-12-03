@@ -1,38 +1,45 @@
 /* Fuentes servidas desde el propio sitio (sin peticiones a Google).
-   Subconjunto: latín básico, latín-1, símbolos y los caracteres japoneses usados.
+   Subconjunto: latín básico, latín-1 y signos tipográficos.
    Licencia: SIL Open Font License 1.1 — ver assets/fonts/LICENSES.md */
 @font-face {
-  font-family: "MX Display";
+  font-family: "Cinzel";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("../assets/fonts/press-start-2p.woff2") format("woff2");
+  src: url("../assets/fonts/cinzel-400.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Pixelify Sans";
+  font-family: "Cinzel";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 600;
   font-display: swap;
-  src: url("../assets/fonts/pixelify-sans-400.woff2") format("woff2");
+  src: url("../assets/fonts/cinzel-600.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Pixelify Sans";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../assets/fonts/pixelify-sans-500.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Pixelify Sans";
+  font-family: "Cinzel";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("../assets/fonts/pixelify-sans-700.woff2") format("woff2");
+  src: url("../assets/fonts/cinzel-700.woff2") format("woff2");
 }
 @font-face {
-  font-family: "DotGothic16";
+  font-family: "EB Garamond";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("../assets/fonts/dotgothic16.woff2") format("woff2");
+  src: url("../assets/fonts/eb-garamond-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/eb-garamond-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/eb-garamond-400-italic.woff2") format("woff2");
 }

@@ -1,13 +1,13 @@
 # Moirax Studios — Página web
 
-Web estática con estética **pixel art futurista**: ciudad nocturna con parallax dibujada en canvas, mascota en sprite (Moxi), cuadros de diálogo estilo RPG, fichas de servicios con barras de stats y proyectos en forma de cartucho. Todo el pixel art (sprites, baldosas y portadas) se genera en JavaScript, sin imágenes externas. Está pensada para publicarse en **GitHub Pages**. Sin dependencias ni paso de build: HTML, CSS y JavaScript puros.
+Web estática con estética de **fantasía oscura épica**: escena de tormenta animada en canvas (nubes, rayos, lluvia, ascuas, cordilleras con una fortaleza y un dragón que cruza el cielo de vez en cuando), tipografía clásica (Cinzel + EB Garamond), detalles dorados y un enfoque comercial (servicios, proceso de trabajo, proyectos y llamada a la acción). Todas las ilustraciones se generan con JavaScript, sin imágenes externas. Está pensada para publicarse en **GitHub Pages**. Sin dependencias ni paso de build: HTML, CSS y JavaScript puros.
 
 ## Estructura
 
 ```
 ├── index.html        # Página principal
 ├── css/styles.css    # Estilos (variables de color en :root)
-├── js/main.js        # Escena del hero, sprites, portadas, diálogo, consola
+├── js/main.js        # Escena de tormenta, ilustraciones de proyectos, contadores
 ├── css/fonts.css     # Fuentes alojadas en el propio sitio
 ├── assets/fonts/     # Fuentes (woff2) y sus licencias OFL
 ├── assets/favicon.svg
@@ -32,15 +32,14 @@ python -m http.server 8000
 
 ## Personalizar
 
-- **Colores**: variables de `:root` en `css/styles.css` (`--cyan`, `--pink`, `--yellow`, `--lime`, `--purple`…).
-- **Sprites**: en `js/main.js`, objeto `SPRITES`; cada letra es un color de la paleta `PAL` y `.` es transparente.
-- **Frases de Moxi**: array `lines` en `js/main.js`.
-- **Textos rotativos del hero**: array `words` en `js/main.js`.
+- **Colores**: variables de `:root` en `css/styles.css` (`--gold`, `--gold-2`, `--parch`, `--ember`…).
+- **Escena del hero**: función `storm()` en `js/main.js` (colores del cielo, capas de nubes, frecuencia de rayos y del dragón).
+- **Ilustraciones de proyectos**: objeto `ART` en `js/main.js`.
 - **Proyectos y contacto**: secciones `#proyectos` y `#contacto` en `index.html`.
 
 ## Al publicar cambios
 
-En `index.html`, el CSS, el JS y el favicon se enlazan con un número de versión (`styles.css?v=8`). Cuando cambies alguno de esos archivos, **sube el número** (`?v=9`, `?v=10`…) para que los visitantes no mezclen archivos nuevos con otros antiguos guardados en caché.
+En `index.html`, el CSS, el JS y el favicon se enlazan con un número de versión (`styles.css?v=9`). Cuando cambies alguno de esos archivos, **sube el número** (`?v=10`, `?v=11`…) para que los visitantes no mezclen archivos nuevos con otros antiguos guardados en caché.
 
 ## Seguridad y privacidad
 

@@ -6,257 +6,246 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Moirax Studios</title>
-  <meta name="description" content="Moirax Studios — estudio creativo de software, juegos y experiencias digitales.">
-  <meta name="theme-color" content="#0a0820">
-  <link rel="icon" href="assets/favicon.svg?v=8" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css?v=8">
-  <link rel="stylesheet" href="css/styles.css?v=8">
+  <title>Moirax Studios — Software, webs y videojuegos</title>
+  <meta name="description" content="Moirax Studios es un estudio independiente que forja webs, videojuegos y herramientas con IA. Del primer boceto al lanzamiento.">
+  <meta name="theme-color" content="#0b0d11">
+  <link rel="icon" href="assets/favicon.svg?v=9" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cinzel-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css?v=9">
+  <link rel="stylesheet" href="css/styles.css?v=9">
 </head>
 <body>
+  <!-- Ornamentos reutilizables -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="orn" viewBox="0 0 240 20">
+        <path d="M0 10h96M144 10h96" stroke="currentColor" stroke-width="1"/>
+        <path d="M100 10l10-7 10 7-10 7z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M110 6l4 4-4 4-4-4z" fill="currentColor"/>
+        <path d="M120 10l10-7 10 7-10 7z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="92" cy="10" r="1.6" fill="currentColor"/><circle cx="148" cy="10" r="1.6" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <header class="nav">
-    <a href="#inicio" class="logo">
-      <img src="assets/favicon.svg?v=8" alt="" width="32" height="32">
-      <span>MOIRAX</span>
+    <a href="#inicio" class="logo" aria-label="Moirax Studios, inicio">
+      <img src="assets/favicon.svg?v=9" alt="" width="34" height="34">
+      <span>Moirax<small>Studios</small></span>
     </a>
     <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
     <nav class="nav-links">
-      <a href="#servicios">Servicios</a>
-      <a href="#proyectos">Proyectos</a>
+      <a href="#oficios">Servicios</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#cronicas">Proyectos</a>
       <a href="#estudio">Estudio</a>
-      <a href="#contacto" class="pbtn pbtn-pink">Contacto</a>
+      <a href="#contacto" class="btn btn-gold btn-sm">Empezar un proyecto</a>
     </nav>
   </header>
 
   <main>
-    <!-- HERO: escena pixel art -->
+    <!-- HERO -->
     <section id="inicio" class="hero">
       <canvas id="scene" class="scene" aria-hidden="true"></canvas>
+      <div class="hero-veil" aria-hidden="true"></div>
 
-      <div class="hero-inner">
-        <div class="hero-text">
-          <span class="chip">▶ ESTUDIO INDEPENDIENTE · スタジオ</span>
-          <h1 class="title" aria-label="Moirax Studios">
-            <span class="t1">MOIRAX</span>
-            <span class="t2">STUDIOS</span>
-          </h1>
-        </div>
-
-        <div class="battle">
-          <div class="nameplate px">
-            <div class="np-row"><b>MOXI</b><span>Nv.26</span></div>
-            <div class="hp"><span>EN</span><i><b></b></i></div>
-            <div class="np-type"><span class="type t-web">CÓDIGO</span><span class="type t-ia">PÍXEL</span></div>
-          </div>
-          <div class="bubble px light" id="bubble" role="status" aria-live="polite"></div>
-          <button class="mascot" type="button" aria-label="Saludar a Moxi, la mascota del estudio">
-            <span class="sprite-slot" data-sprite="moxi"></span>
-          </button>
-          <div class="platform" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span>Estudio independiente</span> · Software · Webs · Videojuegos</p>
+        <h1 class="title">
+          <span class="t-main">Moirax</span>
+          <span class="t-sub">Studios</span>
+        </h1>
+        <p class="hero-lead">Forjamos webs, videojuegos y herramientas con IA que resisten la tormenta: sólidos por dentro, memorables por fuera.</p>
+        <div class="hero-cta">
+          <a href="#contacto" class="btn btn-gold">Empezar un proyecto</a>
+          <a href="#cronicas" class="btn btn-ghost">Ver proyectos</a>
         </div>
       </div>
 
-      <div class="dialog px light">
-        <p class="lead">
-          ¡Hola! Somos <b>MOIRAX STUDIOS</b>.<br>
-          Creamos <span class="hl" id="typed">software</span><span class="caret">_</span>
-          con píxeles, código y mucho detalle.
-        </p>
-        <nav class="menu" aria-label="Acciones">
-          <a href="#proyectos">Ver proyectos</a>
-          <a href="#contacto">Contacto</a>
-        </nav>
-        <span class="next" aria-hidden="true">▼</span>
-      </div>
+      <a href="#oficios" class="scroll-cue" aria-label="Bajar a servicios"><span></span></a>
     </section>
-
-    <div class="ground" aria-hidden="true"></div>
 
     <!-- CIFRAS -->
-    <section class="stats" aria-label="Cifras">
-      <div class="stat px">
-        <span class="label">PROYECTOS</span>
-        <span class="num" data-count="24">0</span>
-        <div class="xp" style="--v:80%;--c:var(--pink)"><i></i></div>
-      </div>
-      <div class="stat px">
-        <span class="label">% UPTIME</span>
-        <span class="num" data-count="99">0</span>
-        <div class="xp" style="--v:99%;--c:var(--lime)"><i></i></div>
-      </div>
-      <div class="stat px">
-        <span class="label">TECNOLOGÍAS</span>
-        <span class="num" data-count="12">0</span>
-        <div class="xp" style="--v:60%;--c:var(--cyan)"><i></i></div>
-      </div>
+    <section class="stats" aria-label="Cifras del estudio">
+      <div class="stat"><span class="num" data-count="24">0</span><span class="label">Proyectos entregados</span></div>
+      <div class="stat"><span class="num"><span data-count="99">0</span>%</span><span class="label">Disponibilidad</span></div>
+      <div class="stat"><span class="num" data-count="12">0</span><span class="label">Tecnologías dominadas</span></div>
+      <div class="stat"><span class="num">3</span><span class="label">Disciplinas, un solo equipo</span></div>
     </section>
-
-    <!-- CINTA -->
-    <div class="tape-band" aria-hidden="true">
-      <div class="tape-track">
-        <span>MOIRAX STUDIOS</span><span>コード</span><span>DISEÑO</span><span>デザイン</span><span>JUEGOS</span><span>ゲーム</span><span>PULSA START</span><span>創造</span>
-        <span>MOIRAX STUDIOS</span><span>コード</span><span>DISEÑO</span><span>デザイン</span><span>JUEGOS</span><span>ゲーム</span><span>PULSA START</span><span>創造</span>
-      </div>
-    </div>
 
     <!-- SERVICIOS -->
-    <section id="servicios" class="section">
+    <section id="oficios" class="section">
       <header class="section-head reveal">
-        <span class="kicker"><b>01</b> サービス</span>
-        <h2>Lo que hacemos</h2>
+        <span class="kicker">I · Oficios</span>
+        <h2>Lo que forjamos</h2>
+        <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+        <p class="section-intro">Tres disciplinas bajo el mismo techo. Diseño, ingeniería y juego trabajando juntos desde el primer día.</p>
       </header>
+
       <div class="cards">
-        <article class="mon px reveal" style="--acc:var(--cyan)">
-          <header class="mon-head"><span class="mon-no">Nº 001</span><span class="type t-web">WEB</span></header>
-          <div class="mon-art"><span class="sprite-slot" data-sprite="monitor"></span></div>
+        <article class="card reveal">
+          <div class="sigil" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M20 56V22l12-12 12 12v34M14 56h36M26 56V40h12v16M28 26h8"/><path d="M32 4v6"/></svg>
+          </div>
+          <span class="card-tag">Web</span>
           <h3>Desarrollo web</h3>
-          <p>Sitios y aplicaciones rápidas, accesibles y con un diseño que no pasa desapercibido.</p>
-          <dl class="statbars">
-            <div><dt>VEL</dt><dd><i style="--v:95%"></i></dd></div>
-            <div><dt>DIS</dt><dd><i style="--v:85%"></i></dd></div>
-            <div><dt>ACC</dt><dd><i style="--v:90%"></i></dd></div>
-          </dl>
-          <span class="tags">HTML · CSS · JS</span>
+          <p>Sitios y aplicaciones rápidas, accesibles y con una identidad que se recuerda.</p>
+          <ul class="ticks">
+            <li>Webs corporativas y landing pages</li>
+            <li>Aplicaciones a medida</li>
+            <li>Rendimiento y accesibilidad</li>
+          </ul>
+          <span class="card-stack">HTML · CSS · JavaScript</span>
         </article>
-        <article class="mon px reveal" style="--acc:var(--pink)">
-          <header class="mon-head"><span class="mon-no">Nº 002</span><span class="type t-game">JUEGO</span></header>
-          <div class="mon-art"><span class="sprite-slot" data-sprite="pad"></span></div>
-          <h3>Videojuegos</h3>
-          <p>Mecánicas originales, prototipos jugables y mundos interactivos desde cero.</p>
-          <dl class="statbars">
-            <div><dt>DIV</dt><dd><i style="--v:100%"></i></dd></div>
-            <div><dt>ART</dt><dd><i style="--v:90%"></i></dd></div>
-            <div><dt>FÍS</dt><dd><i style="--v:75%"></i></dd></div>
-          </dl>
-          <span class="tags">Unity · Godot</span>
+
+        <article class="card card-featured reveal">
+          <div class="sigil" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M6 30c10-14 22-18 26-18s16 4 26 18c-10 14-22 18-26 18S16 44 6 30z"/><path d="M32 20c-2 4-2 16 0 20 2-4 2-16 0-20z"/><path d="M14 14l6 6M50 14l-6 6"/></svg>
+          </div>
+          <span class="card-tag">Videojuegos</span>
+          <h3>Desarrollo de juegos</h3>
+          <p>Mecánicas originales, prototipos jugables y mundos con personalidad propia.</p>
+          <ul class="ticks">
+            <li>Prototipos y vertical slices</li>
+            <li>Diseño de mecánicas y niveles</li>
+            <li>Juegos web, PC y móvil</li>
+          </ul>
+          <span class="card-stack">Unity · Godot</span>
         </article>
-        <article class="mon px reveal" style="--acc:var(--lime)">
-          <header class="mon-head"><span class="mon-no">Nº 003</span><span class="type t-ia">IA</span></header>
-          <div class="mon-art"><span class="sprite-slot" data-sprite="chip"></span></div>
-          <h3>Herramientas &amp; IA</h3>
-          <p>Automatización, integraciones y utilidades que multiplican la productividad.</p>
-          <dl class="statbars">
-            <div><dt>AUT</dt><dd><i style="--v:95%"></i></dd></div>
-            <div><dt>INT</dt><dd><i style="--v:85%"></i></dd></div>
-            <div><dt>PRO</dt><dd><i style="--v:100%"></i></dd></div>
-          </dl>
-          <span class="tags">APIs · Agentes</span>
+
+        <article class="card reveal">
+          <div class="sigil" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M32 4l14 18-14 38-14-38z"/><path d="M18 22h28M32 4v56M25 22l7 38 7-38"/></svg>
+          </div>
+          <span class="card-tag">IA y herramientas</span>
+          <h3>Automatización e IA</h3>
+          <p>Herramientas internas, integraciones y agentes que multiplican lo que tu equipo puede hacer.</p>
+          <ul class="ticks">
+            <li>Agentes e integraciones con IA</li>
+            <li>Automatización de procesos</li>
+            <li>APIs y herramientas internas</li>
+          </ul>
+          <span class="card-stack">APIs · Agentes</span>
         </article>
       </div>
     </section>
 
-    <div class="ground" aria-hidden="true"></div>
+    <!-- PROCESO -->
+    <section id="proceso" class="section process-wrap">
+      <header class="section-head reveal">
+        <span class="kicker">II · La expedición</span>
+        <h2>Cómo trabajamos</h2>
+        <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+        <p class="section-intro">Un camino claro, con hitos visibles. Sabes en todo momento dónde está tu proyecto.</p>
+      </header>
+      <ol class="process">
+        <li class="step reveal">
+          <span class="step-num">I</span>
+          <h3>Exploración</h3>
+          <p>Entendemos tu objetivo, tu público y tus límites. Definimos el alcance y el plan.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">II</span>
+          <h3>Forja</h3>
+          <p>Diseño y desarrollo en iteraciones cortas, con entregas que puedes probar.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">III</span>
+          <h3>Temple</h3>
+          <p>Pruebas, rendimiento y pulido hasta que cada detalle aguanta la presión.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">IV</span>
+          <h3>Lanzamiento</h3>
+          <p>Publicamos, medimos y seguimos a tu lado para lo que venga después.</p>
+        </li>
+      </ol>
+    </section>
 
     <!-- PROYECTOS -->
-    <section id="proyectos" class="section">
+    <section id="cronicas" class="section">
       <header class="section-head reveal">
-        <span class="kicker"><b>02</b> プロジェクト</span>
+        <span class="kicker">III · Crónicas</span>
         <h2>Nuestros proyectos</h2>
+        <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
       </header>
-      <div class="carts">
-        <a class="cart reveal" href="#" style="--acc:var(--pink)">
-          <div class="cart-shell">
-            <div class="cart-label">
-              <canvas class="cart-art" data-art="nebula" width="96" height="56"></canvas>
-              <span class="cart-jp">星雲</span>
-            </div>
-          </div>
-          <div class="cart-info">
-            <span class="meta">#001 · 2026</span>
+      <div class="chronicles">
+        <article class="chron reveal">
+          <div class="chron-art"><canvas data-art="aurora" width="640" height="400" aria-hidden="true"></canvas></div>
+          <div class="chron-body">
+            <span class="chron-meta">Web · 2026</span>
             <h3>Proyecto Nébula</h3>
-            <p>Plataforma web con visualizaciones en tiempo real.</p>
+            <p>Plataforma web con visualizaciones de datos en tiempo real.</p>
           </div>
-        </a>
-        <a class="cart reveal" href="#" style="--acc:var(--yellow)">
-          <div class="cart-shell">
-            <div class="cart-label">
-              <canvas class="cart-art" data-art="orbit" width="96" height="56"></canvas>
-              <span class="cart-jp">軌道</span>
-            </div>
-          </div>
-          <div class="cart-info">
-            <span class="meta">#002 · 2026 · <b>en curso</b></span>
+        </article>
+        <article class="chron reveal">
+          <div class="chron-art"><canvas data-art="moon" width="640" height="400" aria-hidden="true"></canvas></div>
+          <div class="chron-body">
+            <span class="chron-meta">Videojuego · 2026 · <b>En desarrollo</b></span>
             <h3>Órbita Cero</h3>
             <p>Juego arcade de gravedad y física espacial.</p>
           </div>
-        </a>
-        <a class="cart reveal" href="#" style="--acc:var(--lime)">
-          <div class="cart-shell">
-            <div class="cart-label">
-              <canvas class="cart-art" data-art="core" width="96" height="56"></canvas>
-              <span class="cart-jp">核</span>
-            </div>
-          </div>
-          <div class="cart-info">
-            <span class="meta">#003 · 2025</span>
+        </article>
+        <article class="chron reveal">
+          <div class="chron-art"><canvas data-art="crystal" width="640" height="400" aria-hidden="true"></canvas></div>
+          <div class="chron-body">
+            <span class="chron-meta">Herramientas · 2025</span>
             <h3>Núcleo</h3>
             <p>Suite de herramientas internas para equipos creativos.</p>
           </div>
-        </a>
+        </article>
       </div>
     </section>
-
-    <div class="ground" aria-hidden="true"></div>
 
     <!-- ESTUDIO -->
     <section id="estudio" class="section split">
       <div class="reveal">
-        <span class="kicker"><b>03</b> スタジオ</span>
+        <span class="kicker">IV · El gremio</span>
         <h2>El estudio</h2>
-        <p>Somos un estudio independiente obsesionado con los detalles. Nos inspiran los mundos de 8 y 16 bits: paleta corta, ideas grandes. Cada interfaz, cada animación y cada línea de código tiene un propósito.</p>
-        <ul class="list">
-          <li><b>01</b> Diseño centrado en las personas</li>
-          <li><b>02</b> Rendimiento como prioridad</li>
-          <li><b>03</b> Código abierto cuando se puede</li>
-        </ul>
+        <svg class="orn orn-left" aria-hidden="true"><use href="#orn"/></svg>
+        <p>Somos un estudio independiente obsesionado con los detalles. Nos atraen los proyectos con carácter: los que necesitan tanto buena ingeniería como una historia que contar.</p>
+        <p>Cada interfaz, cada animación y cada línea de código tiene un propósito.</p>
       </div>
-
-      <div class="handheld reveal" aria-label="Consola decorativa">
-        <div class="screen screen-top">
-          <div class="screen-bar"><span>MOIRAX.SYS</span><span>▮▮▮▯</span></div>
-          <pre id="screen-log"></pre>
-        </div>
-        <div class="hinge"><i></i><i></i></div>
-        <div class="screen screen-bottom">
-          <p class="touch-hint">Toca un botón ↓</p>
-          <div class="touch-grid">
-            <button type="button" data-msg="Web: rápidas, bonitas y accesibles.">WEB</button>
-            <button type="button" data-msg="Juegos: mecánicas originales desde cero.">JUEGOS</button>
-            <button type="button" data-msg="IA: herramientas que trabajan por ti.">IA</button>
-            <button type="button" data-msg="¡Escríbenos y empezamos!">HOLA</button>
-          </div>
-        </div>
+      <div class="oath reveal">
+        <span class="oath-title">Nuestros juramentos</span>
+        <ol>
+          <li><b>I</b><div><h3>Las personas primero</h3><p>Diseñamos para quien lo va a usar, no para el portafolio.</p></div></li>
+          <li><b>II</b><div><h3>El rendimiento no se negocia</h3><p>Rápido en cualquier dispositivo y conexión.</p></div></li>
+          <li><b>III</b><div><h3>Código abierto cuando se puede</h3><p>Compartimos lo que aprendemos.</p></div></li>
+        </ol>
       </div>
     </section>
 
     <!-- CONTACTO -->
     <section id="contacto" class="contact">
-      <div class="contact-box px light reveal">
-        <span class="sprite-slot contact-moxi" data-sprite="moxi" aria-hidden="true"></span>
-        <div>
-          <span class="kicker"><b>04</b> 連絡</span>
-          <h2>¿Tienes una idea?</h2>
-          <p class="contact-q">¿Empezamos una nueva partida?</p>
-          <nav class="menu menu-dark" aria-label="Contacto">
-            <a href="#contacto" class="js-mail" data-u="hola" data-d="moiraxstudios.com">Sí, enviar mensaje</a>
-            <a href="https://github.com/moiraxstudios" target="_blank" rel="noopener">Ver GitHub</a>
-          </nav>
+      <div class="contact-panel reveal">
+        <canvas class="contact-storm" aria-hidden="true"></canvas>
+        <div class="contact-inner">
+          <span class="kicker">V · La llamada</span>
+          <h2>¿Tienes una idea?<br><em>Forjémosla juntos.</em></h2>
+          <p>Cuéntanos qué quieres construir y estudiamos juntos el mejor camino para llevarlo a cabo.</p>
+          <div class="hero-cta">
+            <a href="#contacto" class="btn btn-gold js-mail" data-u="hola" data-d="moiraxstudios.com">Escríbenos</a>
+            <a href="https://github.com/moiraxstudios" class="btn btn-ghost" target="_blank" rel="noopener">Ver GitHub</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="ground" aria-hidden="true"></div>
+    <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
     <div class="footer-inner">
-      <span class="press">PULSA START</span>
-      <span>© <span id="year"></span> Moirax Studios · Hecho píxel a píxel</span>
+      <a href="#inicio" class="logo"><img src="assets/favicon.svg?v=9" alt="" width="28" height="28"><span>Moirax<small>Studios</small></span></a>
+      <nav class="footer-links" aria-label="Pie de página">
+        <a href="#oficios">Servicios</a><a href="#proceso">Proceso</a><a href="#cronicas">Proyectos</a><a href="#contacto">Contacto</a>
+      </nav>
+      <span class="copy">© <span id="year"></span> Moirax Studios</span>
     </div>
   </footer>
 
-  <script src="js/main.js?v=8"></script>
+  <script src="js/main.js?v=9"></script>
 </body>
 </html>
