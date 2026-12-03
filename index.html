@@ -2,20 +2,22 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <!-- Seguridad: solo se cargan recursos del propio sitio (sin terceros) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Moirax Studios</title>
   <meta name="description" content="Moirax Studios — estudio creativo de software, juegos y experiencias digitales.">
   <meta name="theme-color" content="#0a0820">
-  <link rel="icon" href="assets/favicon.svg?v=7" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;500;700&family=DotGothic16&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=7">
+  <link rel="icon" href="assets/favicon.svg?v=8" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css?v=8">
+  <link rel="stylesheet" href="css/styles.css?v=8">
 </head>
 <body>
   <header class="nav">
     <a href="#inicio" class="logo">
-      <img src="assets/favicon.svg?v=7" alt="" width="32" height="32">
+      <img src="assets/favicon.svg?v=8" alt="" width="32" height="32">
       <span>MOIRAX</span>
     </a>
     <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
@@ -239,7 +241,7 @@
           <h2>¿Tienes una idea?</h2>
           <p class="contact-q">¿Empezamos una nueva partida?</p>
           <nav class="menu menu-dark" aria-label="Contacto">
-            <a href="mailto:hola@moiraxstudios.com">Sí, enviar mensaje</a>
+            <a href="#contacto" class="js-mail" data-u="hola" data-d="moiraxstudios.com">Sí, enviar mensaje</a>
             <a href="https://github.com/moiraxstudios" target="_blank" rel="noopener">Ver GitHub</a>
           </nav>
         </div>
@@ -255,6 +257,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=7"></script>
+  <script src="js/main.js?v=8"></script>
 </body>
 </html>

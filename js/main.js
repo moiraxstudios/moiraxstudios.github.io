@@ -547,5 +547,10 @@
     })
   );
 
+  /* ---------- Correo montado en el navegador (evita robots de spam) ---------- */
+  document.querySelectorAll(".js-mail").forEach((a) => {
+    a.href = "mailto:" + a.dataset.u + "\u0040" + a.dataset.d;
+  });
+
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
